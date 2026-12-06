@@ -307,6 +307,53 @@ Expected status codes for the POC are:
 | `429` | Too many sign-in attempts; wait for the `Retry-After` seconds |
 | `500` | Unexpected server failure; implementation details must not be exposed |
 
+## Registration Period (UC-20)
+
+These endpoints implement `UC-20` (`FR-25`, `SEC-03`, `OTH-01`). The registration period decides which work dates employees can create, edit, delete and resubmit time entries on. The backend checks it on every write, including offline synchronization.
+
+### Rules
+
+| Interval | Open work dates |
+| --- | --- |
+| `Daily` | Only today |
+| `Weekly` | Monday to Sunday of the current week |
+| `Monthly` | The current calendar month |
+| `CustomMonthly` | From the day after the cutoff day in one month through the cutoff day in the next; `cutoffDay` is 1–28 |
+
+- "Today" is the date in the configured company time zone, so a period locks right after its last day there, without a grace period.
+- `cutoffDay` is required for `CustomMonthly` and not allowed for the other intervals.
+- Each change is stored as a new setting; the newest applies and earlier settings are kept.
+- Without a setting no work date is open, and `configured` is `false`.
+
+### Endpoints
+
+| Method and path | Who | Body | Success |
+| --- | --- | --- | --- |
+| `GET /api/registration-period` | Employee | – | `200` the current period |
+| `PUT /api/registration-period` | Administrator | `{ "interval": "CustomMonthly", "cutoffDay": 18 }` | `200` the new period |
+
+```json
+{
+  "configured": true,
+  "interval": "CustomMonthly",
+  "cutoffDay": 18,
+  "today": "2026-12-06",
+  "openFrom": "2026-11-19",
+  "openThrough": "2026-12-18",
+  "timeZone": "Europe/Copenhagen",
+  "configuredAt": "2026-12-06T11:46:00Z"
+}
+```
+
+### Errors
+
+| Status | Code | When |
+| --- | --- | --- |
+| `400` | `InvalidInterval` | The interval is not `Daily`, `Weekly`, `Monthly` or `CustomMonthly`. |
+| `400` | `InvalidDayInMonth` | The cutoff day is missing for `CustomMonthly`, outside 1–28, or given for another interval. |
+| `400` | `WorkDateNotPermitted` | A time entry is created, edited, deleted or resubmitted for a work date outside the open period. |
+| `403` | `AdministrationForbidden` | The caller is not an active administrator. |
+
 ## M2 Evolution
 
 M2 is expected to add authenticated employee context, assigned orders or tasks, and editing of entries when allowed. Those changes should extend this contract rather than make the frontend provide employee identity or bypass backend authorization.
