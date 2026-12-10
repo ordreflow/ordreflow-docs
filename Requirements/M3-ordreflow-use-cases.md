@@ -6,12 +6,10 @@ These use cases cover the [M3 requirements](M3-ordreflow-requirements.md) and
 follow the scope of the [M3 milestone](../milestones/M3-PWA.md). They describe
 goals and outcomes, not detailed screen designs or implementation steps.
 
-Use cases are grouped by **Must**, **Should**, and **Could**. Within each group,
-they follow the priority of the earliest functional requirement they cover;
-related later requirements can appear in an earlier use case. The final Must
-cases cover operational requirements without a corresponding user story.
-Non-functional constraints apply wherever relevant, even when an ID is listed
-against only its most representative use case.
+Use cases are grouped by **Must**, **Should**, and **Could**. IDs are retained
+for traceability and do not determine priority. Non-functional constraints apply
+to delivered features, including the Must operational baseline, even where an
+operational use case describes broader optional coverage.
 
 ## Must
 
@@ -68,8 +66,9 @@ against only its most representative use case.
   - **Covers:** `FR-09`, `FR-21`, `FR-32`, `PERF-01`, `SEC-02`, `USE-04`.
 
 - **UC-10 — Correct an editable time entry** (Employee). Change or delete an
-  entry only while both its state and work-date period permit the action;
-  Approved and Closed entries remain locked.
+  entry while its state permits the action and, if delivered, the work-date
+  period also permits it;
+  Approved and any Closed entries remain locked.
   - **Covers:** `FR-10`, `SEC-03`.
 
 - **UC-11 — See the top-ten hours distribution** (Manager). Choose a date
@@ -88,8 +87,8 @@ against only its most representative use case.
 - **UC-14 — Queue and synchronize offline time** (Employee). Save a new entry
   locally without a connection, then see each operation move from queued through
   synchronizing to saved, rejected, or conflicted after reconnection. Retries do
-  not create duplicates; current access and cutoff rules are checked at sync
-  time. Minimal offline data stays separate for each signed-in user. Sign-out
+  not create duplicates; current access and any delivered cutoff rules are
+  checked at sync time. Minimal offline data stays separate for each signed-in user. Sign-out
   warns about pending work before discarding it and clears local data on
   confirmation; privacy-limited correlated diagnostics support failed-sync
   investigation.
@@ -125,6 +124,8 @@ against only its most representative use case.
   remove history still required by the retention policy.
   - **Covers:** `FR-24`, `SEC-02`, `SEC-06`, `OTH-01`.
 
+## Should
+
 - **UC-20 — Set the company registration period** (Administrator). Choose
   daily, Monday–Sunday weekly, calendar-monthly, or custom monthly periods with
   a cutoff day from 1 to 28. The backend locks work dates immediately after
@@ -145,7 +146,7 @@ against only its most representative use case.
 
 - **UC-23 — Inspect previous export batches** (Authorized administrator or
   payroll user). View permitted batches with their original entries, creator,
-  dates, and completion status to trace what was exported.
+  dates, and, if available, completion status to trace what was exported.
   - **Covers:** `FR-28`, `SEC-02`, `INT-03`.
 
 - **UC-24 — Re-download an export** (Authorized administrator or payroll user).
@@ -158,6 +159,8 @@ against only its most representative use case.
   included entry atomically, record who and when, and make retries harmless.
   - **Covers:** `FR-30`, `SEC-03`, `SEC-06`, `INT-03`, `USE-03`.
 
+## Could
+
 - **UC-26 — Review basic team capacity** (Department manager). Compare
   allocated and registered hours and see upcoming or overdue assignments for
   managed employees, without opening unrelated private entry details.
@@ -168,25 +171,22 @@ against only its most representative use case.
   from category approval of the time registered against it.
   - **Covers:** `FR-33`, `SEC-03`.
 
-- **UC-28 — Establish data retention and access rules** (Company policy
-  owner). Before rollout, agree on purpose, minimum fields, authorized viewers,
-  retention, and deletion or pseudonymization for accounts, entries, export
-  batches and files, review reasons, audit history, logs, backups, and offline
-  copies; handle access and erasure requests under the agreed policy.
+- **UC-28 — Extend data retention and access rules** (Company policy
+  owner). Extend the required rollout policy to cover deferred features and
+  their data, such as export completion history or reminder delivery records.
   - **Covers:** `SEC-05`.
 
-- **UC-29 — Verify milestone workflows** (Test team). Run automated checks of
-  access boundaries, review routing, cutoff and reminder edge cases, offline
-  retries, export completion, audit visibility, data migration, and key browser
-  workflows before release.
+- **UC-29 — Verify extended workflows** (Test team). Extend the required core
+  automated checks to cover deferred cutoff, reminder, and export completion
+  workflows when those features are delivered.
   - **Covers:** `SUP-02`.
 
-- **UC-30 — Prepare and recover a deployment** (Operations team). Document and
-  exercise migrations, backup/restore, and failed-sync support procedures in a
-  representative test environment before deployment.
+- **UC-30 — Extend deployment recovery procedures** (Operations team). Extend
+  the required deployment and recovery procedures for deferred features when
+  those features are delivered.
   - **Covers:** `SUP-03`.
 
-## Should
+## Should (continued)
 
 - **UC-31 — Filter a permitted entry overview** (Authorized manager or
   administrator). Navigate from a related page to an overview, filter by
@@ -194,14 +194,18 @@ against only its most representative use case.
   keyboard-accessible controls and usable response times.
   - **Covers:** `FR-34`, `PERF-03`, `USE-05`.
 
+## Could (continued)
+
 - **UC-32 — Plan capacity in detail** (Department manager). Compare expected
   and actual hours across assignments in the managed scope without exposing
   unrelated private entries.
   - **Covers:** `FR-35`, `PERF-03`.
 
+## Should (continued)
+
 - **UC-33 — Get actionable work and sync notifications** (Employee). Receive
   accurate assignment, rejection, and sync-outcome messages through the existing
-  reminder mechanism; avoid misleading duplicates and support diagnosis of
+  notification mechanism when available; avoid misleading duplicates and support diagnosis of
   failed delivery without copying personal data into logs.
   - **Covers:** `FR-36`, `FR-37`, `INT-05`, `SUP-04`.
 
@@ -210,7 +214,7 @@ against only its most representative use case.
   mobile navigation remains usable.
   - **Covers:** `FR-38`, `USE-05`.
 
-## Could
+## Could (continued)
 
 - **UC-35 — Configure and use company sign-in methods** (Owner; user). Enable
   local login, Microsoft Entra ID, or both for the company after verifying Entra

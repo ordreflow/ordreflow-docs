@@ -5,8 +5,8 @@ Status: **Draft for review**
 This M3 version builds on the
 [M2 requirements](M2-core-employee-mvp-requirements.md). Functional
 requirements `FR-01`–`FR-15` keep their previous IDs and priority order, with
-wording updated for the category, department, and review model. New functional
-requirements are ordered by business priority from `FR-16` onward. The M2
+wording updated for the category, department, and review model. All functional
+requirement IDs are retained for traceability. The M2
 document remains unchanged. The [M3 milestone](../milestones/M3-PWA.md)
 summarizes this scope.
 
@@ -17,17 +17,14 @@ summarizes this scope.
   Must requirements.
 - **Could:** Stretch requirements that can move to a later milestone.
 
-Requirements are grouped by priority. The first fifteen functional stories
-retain their inherited order; the newer stories are ranked within their Must,
-Should, and Could groups. The order describes business importance, not
-implementation dependency. Non-functional requirements are grouped by priority
-and category. Security and privacy rules apply whenever a feature is delivered.
+Requirements are grouped by priority; IDs do not determine implementation order.
+Non-functional requirements are grouped by priority and category. Rules for
+optional features apply whenever those features are delivered.
 
 Each company has a separate OrdreFlow environment. Local sign-in is the
 baseline; Entra ID and the Owner's choice of sign-in methods are a paired Could.
-Large optional features requiring new infrastructure are documented in
-[future-work ideas](../docs/future-work-ideas.md) instead of being M3 Should or
-Could requirements.
+Other large optional features are documented in
+[future-work ideas](../docs/future-work-ideas.md).
 
 ## Domain and access assumptions
 
@@ -56,24 +53,24 @@ Could requirements.
   cost-bearing department are derived from that work item rather than stored
   redundantly on the entry. Work items do not move between categories, and a
   category's charged department cannot change after time is registered under it.
-- The proposed time-entry states are **Draft**, **Ready for approval**,
-  **Approved**, **Rejected**, and **Closed**. Approved entries remain locked;
+- The core time-entry states are **Draft**, **Ready for approval**,
+  **Approved**, and **Rejected**. Approved entries remain locked. If export
+  completion is delivered, it also introduces **Closed**;
   Closed entries cannot be changed even with a temporary editing exception.
   An approved entry becomes Closed only when its persisted export batch is
   explicitly completed. Completing a task and approving a time entry are
   separate processes.
-- A company-wide daily, weekly, calendar-monthly, or custom monthly date policy
+- If delivered, a company-wide daily, weekly, calendar-monthly, or custom monthly date policy
   controls an employee's ability to create, edit, or delete entries by work
   date. A selected custom cutoff day is 1–28; the period ends on that day and
   the next begins the day after it. Periods lock immediately after their last
-  day in the company's time zone, without a grace period. Only weekly,
-  calendar-monthly, and custom periods send a last-day reminder. A rejected
+  day in the company's time zone, without a grace period. If reminders are
+  delivered, only weekly, calendar-monthly, and custom periods send one. A rejected
   entry in a locked period requires an administrator-issued exception to be
   corrected and resubmitted.
-- Each export keeps a fixed set of approved entries, a creator, and its
-  creation/completion history. Downloading it again does not change the
-  selection or close entries. Explicit completion closes all of the export's
-  entries together.
+- Each export keeps a fixed set of approved entries, a creator, and creation
+  time. If history, re-download, or completion are delivered, they use the
+  original selection; explicit completion closes all included entries together.
 
 ## Functional requirements
 
@@ -107,34 +104,37 @@ Functional requirements are user stories.
 | `FR-22` | As a department manager, I want to assign work items to one or more eligible employees with expected hours and a target completion date **for each employee**, so that I can delegate and plan their capacity. |
 | `FR-23` | As an employee, I want to save a draft and submit it for approval, so that reviewers can distinguish work in progress from work ready for review. |
 | `FR-24` | As an authorized viewer, I want a time-entry timeline of relevant edits, reviews, and status changes with the actor and time, so that I can understand what happened. |
-| `FR-25` | As an administrator, I want to configure a daily, Monday–Sunday weekly, calendar-monthly, or custom monthly time-entry period with a cutoff day from 1 to 28, so that employees can create, edit, and delete eligible entries for permitted work dates until the period closes. |
-| `FR-26` | As an administrator, I want to grant a named employee a time-limited exception for specific work dates and create/edit/delete actions after cutoff, so that late corrections, including rejected entries, are possible without unlocking Approved or Closed entries. |
-| `FR-27` | As an employee, I want a reminder on the last day of a weekly, calendar-monthly, or custom monthly registration period, so that I can submit entries and check that offline work has synchronized before cutoff; daily mode needs no reminder. |
-| `FR-28` | As an authorized administrator or payroll user, I want to view previous exports with their original entries, creators, dates, and completion status, so that I can trace what was sent for payroll or invoicing. |
-| `FR-29` | As an authorized administrator or payroll user, I want to download the original selection from a previous export again, so that I can recover the same export without accidentally including newer entries. |
-| `FR-30` | As an authorized administrator or payroll user, I want to mark an export completed after processing it, so that all its included entries become Closed together and their completion is recorded. |
-| `FR-31` | As a department manager, I want a basic view of employees' allocated versus registered hours and upcoming or overdue assignments within my scope, so that I can plan work without opening unrelated private entries. |
 | `FR-32` | As an employee, I want an **Assigned to me** filter, so that I can focus on delegated work while still finding general work when the filter is off. |
-| `FR-33` | As an employee, I want to mark assigned work as finished for manager review, so that task completion can be handled separately from approval of time entries. |
 
 ### Should
 
 | ID | Requirement |
 | --- | --- |
+| `FR-25` | As an administrator, I want to configure a daily, Monday–Sunday weekly, calendar-monthly, or custom monthly time-entry period with a cutoff day from 1 to 28, so that employees can create, edit, and delete eligible entries for permitted work dates until the period closes. |
+| `FR-26` | As an administrator, I want to grant a named employee a time-limited exception for specific work dates and create/edit/delete actions after cutoff, so that late corrections, including rejected entries, are possible without unlocking Approved or Closed entries. |
+| `FR-27` | As an employee, I want a reminder on the last day of a weekly, calendar-monthly, or custom monthly registration period, so that I can submit entries and check that offline work has synchronized before cutoff; daily mode needs no reminder. |
+| `FR-28` | As an authorized administrator or payroll user, I want to view previous exports with their original entries, creators, dates, and, if completion is delivered, completion status, so that I can trace what was sent for payroll or invoicing. |
+| `FR-29` | As an authorized administrator or payroll user, I want to download the original selection from a previous export again, so that I can recover the same export without accidentally including newer entries. |
+| `FR-30` | As an authorized administrator or payroll user, I want to mark an export completed after processing it, so that all its included entries become Closed together and their completion is recorded. |
 | `FR-34` | As an authorized manager or administrator, I want to filter a time-entry overview by category, work item, employee, date, and status and reach it from related pages, so that I can inspect permitted entries efficiently. |
-| `FR-35` | As a department manager, I want a more detailed overview of expected versus actual hours across my assignments, so that I can plan capacity beyond the basic employee view. |
-| `FR-36` | As an employee, I want to be notified of new assignments or rejected entries through the existing notification mechanism, so that I know when to act. |
-| `FR-37` | As an employee, I want to be notified when an offline registration has synchronized or needs correction through the existing notification mechanism, so that I do not mistake a queued entry for a saved one. |
+| `FR-36` | As an employee, I want to be notified of new assignments or rejected entries, so that I know when to act. |
+| `FR-37` | As an employee, I want to be notified when an offline registration has synchronized or needs correction, so that I do not mistake a queued entry for a saved one. |
 | `FR-38` | As a desktop user, I want clearer navigation for management pages, so that I can move between related work while mobile navigation remains usable. |
 
 ### Could
 
 | ID | Requirement |
 | --- | --- |
+| `FR-31` | As a department manager, I want a basic view of employees' allocated versus registered hours and upcoming or overdue assignments within my scope, so that I can plan work without opening unrelated private entries. |
+| `FR-33` | As an employee, I want to mark assigned work as finished for manager review, so that task completion can be handled separately from approval of time entries. |
+| `FR-35` | As a department manager, I want a more detailed overview of expected versus actual hours across my assignments, so that I can plan capacity beyond the basic employee view. |
 | `FR-39` | As a user, I want to sign in with my company's Microsoft Entra ID when enabled, so that I can use my company account. |
 | `FR-40` | As an Owner, I want to choose local login, Entra ID, or both for this company's environment, so that the company can select its supported sign-in methods. |
 
-`FR-39` and `FR-40` are delivered or deferred together. When both methods are
+`FR-25` and `FR-26` should be delivered together so locked-period corrections
+remain possible. `FR-27` depends on `FR-25`; `FR-29` and `FR-30` build on
+export batches, with `FR-28` providing the history needed to access them.
+`FR-35` builds on `FR-31`. `FR-39` and `FR-40` are delivered or deferred together. When both methods are
 enabled for one person, they must resolve to the same OrdreFlow user and access.
 
 ## Non-functional requirements
@@ -159,13 +159,12 @@ data, and the test environment.
 | --- | --- |
 | `SEC-01` | All protected operations shall be authenticated and authorized by the backend; frontend visibility shall not be treated as a security boundary. A displayed job title shall not grant system, department, or category access. |
 | `SEC-02` | API responses, lists, direct reads, export history, and re-downloads shall contain only data within the user's permitted scope. Category visibility to **Everyone** means active users of this environment can select it, not that they can view other people's entries or restricted child work. |
-| `SEC-03` | The backend shall enforce category-reviewer responsibility, department-management and work-item assignments, the company-local work-date period, explicit completion, and status rules on every write, including offline synchronization. A manager does not acquire approval rights merely by managing an employee. Approved and Closed entries remain locked despite temporary exceptions. |
+| `SEC-03` | The backend shall enforce category-reviewer responsibility, department-management and work-item assignments, and applicable status rules on every write, including offline synchronization. If delivered, work-date periods, exceptions, and export completion are also enforced. A manager does not acquire approval rights merely by managing an employee. Approved and any Closed entries remain locked. |
 | `SEC-04` | Test and production traffic shall use HTTPS. Local passwords shall be stored as non-reversible hashes; authentication shall be rate-limited and account recovery shall not disclose existing credentials. Secrets, passwords, tokens, entry comments, and file contents shall not be copied into diagnostic logs. |
 | `SEC-05` | Before rollout, the company shall agree on purpose, minimum fields, authorized access, retention, and deletion or pseudonymization for accounts, entries, export batches and any retained files, review reasons, audit events, logs, backups, and offline data. Requests for access or erasure shall follow that policy and applicable obligations; audit data shall not be retained indefinitely by default. |
 | `SEC-06` | Time-entry and export audit events shall record only successful relevant changes, actor, and UTC time, without unnecessary full snapshots or copies of free text. Ordinary users shall not edit retained history; deleting an editable entry shall not silently erase history still required by the retention policy. |
 | `SEC-07` | Offline storage shall contain only necessary data and remain separated by signed-in user. Sign-out shall warn of unsynchronized entries before explicit discard and clear local data on confirmed sign-out. The API shall recheck access at sync time after assignment or access changes. |
 | `SEC-08` | Changes to category charging or work-item parentage shall not retroactively reclassify registered time. Work items shall not move between categories, and a category's charged department shall remain fixed once time is recorded under it. |
-| `SEC-09` | The date policy and administrator-issued exceptions shall be enforced by the backend. Exceptions shall identify the employee, work-date range, allowed actions, and expiry, be audited, and never permit changes to Approved or Closed entries. Rejection after cutoff alone shall not unlock an entry. |
 
 #### Integration
 
@@ -173,8 +172,7 @@ data, and the test environment.
 | --- | --- |
 | `INT-01` | Validation, authentication, authorization, and other expected API failures shall use consistent structured responses that the frontend can process. User IDs supplied by the frontend shall not override the authenticated actor. |
 | `INT-02` | Offline create requests shall carry stable operation identifiers so retries cannot create duplicate entries. The API shall return a saved, rejected, or conflict outcome for each operation; failures remain available for correction or retry. |
-| `INT-03` | Creating an export shall persist its fixed set of approved entries. Re-downloading shall use that same selection and shall not close entries. Explicit completion shall close all of its entries atomically, with who/when recorded; retries shall not create duplicate batches or close entries twice. The API contract shall define creation, download, history, and completion. |
-| `INT-04` | The backend shall schedule at most one cutoff reminder per active employee per weekly, monthly, or custom period on the final local day; daily mode shall not schedule one. A retry shall not generate duplicate reminders. |
+| `INT-03` | Creating an export shall persist its fixed set of approved entries. If re-download is delivered it uses that selection without closing entries; if completion is delivered it closes all entries atomically, records who and when, and is safe to retry. The API contract shall define delivered batch operations. |
 
 #### Usability
 
@@ -182,7 +180,7 @@ data, and the test environment.
 | --- | --- |
 | `USE-01` | Employee-facing screens shall be responsive and usable with touch input on supported phone viewports, with readable text and keyboard-accessible controls. The proposed accessibility target is WCAG 2.2 AA. |
 | `USE-02` | Every in-scope screen shall provide clear loading, error, and empty states with an explanation or next action where appropriate. |
-| `USE-03` | The client shall not show a create, edit, or finalization operation as server-saved until the backend confirms it. Offline queued, synchronizing, saved, rejected, and conflicted states shall be distinguishable with retry guidance. Export screens shall distinguish downloaded from completed batches and ask for explicit confirmation before completion. |
+| `USE-03` | The client shall not show a create, edit, or finalization operation as server-saved until the backend confirms it. Offline queued, synchronizing, saved, rejected, and conflicted states shall be distinguishable with retry guidance. If export completion is delivered, screens shall distinguish downloaded from completed batches and ask for explicit confirmation. |
 | `USE-04` | **Assigned to me** shall filter an already-authorized list without hiding general selectable work when turned off or exposing private siblings when showing a parent for context. |
 
 #### Supportability
@@ -190,7 +188,7 @@ data, and the test environment.
 | ID | Requirement |
 | --- | --- |
 | `SUP-01` | The API and sync flow shall emit structured, privacy-limited operational logs with correlation IDs and health/error signals sufficient to diagnose failures without using the business audit timeline as a diagnostic log. |
-| `SUP-02` | Automated tests shall cover department, category, assignment, and direct-URL access; review routing; period cutoffs including month changes, non-daily reminders, exceptions, and offline retry/conflicts; export history/re-download/atomic completion; audit visibility; migration of existing data; and key employee/manager browser flows. |
+| `SUP-02` | Automated tests shall cover department, category, assignment, and direct-URL access; review routing; offline retry/conflicts; export creation; audit visibility; migration of existing data; and key employee/manager browser flows. Tests shall also cover cutoffs, reminders, exceptions, and export history/re-download/completion if delivered. |
 | `SUP-03` | Database migrations, backup/restore, and failed-sync support steps shall be documented and exercised in a representative test environment before deployment. |
 
 #### Other
@@ -200,6 +198,12 @@ data, and the test environment.
 | `OTH-01` | Work dates and per-employee target completion dates shall be date-only values; period cutoffs shall use the configured company time zone. Audit timestamps shall be in UTC and display correctly in local time. Expected and actual durations shall use a consistent non-floating-point unit in API contracts and reports. |
 
 ### Should
+
+#### Security
+
+| ID | Requirement |
+| --- | --- |
+| `SEC-09` | If date policy and exceptions are delivered, the backend shall enforce them. Exceptions identify the employee, work-date range, allowed actions, and expiry, are audited, and never permit changes to Approved or Closed entries. Rejection after cutoff alone shall not unlock an entry. |
 
 #### Performance
 
@@ -211,7 +215,8 @@ data, and the test environment.
 
 | ID | Requirement |
 | --- | --- |
-| `INT-05` | If additional notifications are delivered, assignment, rejection, and sync messages shall use the existing reminder delivery mechanism, correspond to actual events, and avoid misleading duplicates. A new notification channel is outside this scope. |
+| `INT-04` | If cutoff reminders are delivered, the backend shall schedule at most one per active employee per weekly, monthly, or custom period on the final local day; daily mode shall not schedule one. A retry shall not generate duplicate reminders. |
+| `INT-05` | If additional notifications are delivered, assignment, rejection, and sync messages shall correspond to actual events and avoid misleading duplicates. Reuse an existing reminder mechanism if available; otherwise agree a delivery mechanism. |
 
 #### Usability
 
@@ -269,11 +274,11 @@ data, and the test environment.
 - Approve GDPR retention and deletion policies for accounts, audit data, review
   reasons, offline copies, logs, backups, and retained export files. Decide
   which changed values are necessary in a user-visible timeline.
-- Agree on the time and channel for the required non-daily cutoff reminder, and
+- If delivered, agree on the time and channel for the non-daily cutoff reminder, and
   how to preserve and retain an original export for re-download. Decide which
   columns and format the export contains.
-- Additional Should notifications use the existing reminder channel; agree on
-  its delivery method before implementation. The cost and constraints of Entra
+- Agree on a delivery method for Should notifications, reusing a reminder
+  channel if available. The cost and constraints of Entra
   ID, the paired Could integration, are evaluated separately.
 
 Materials, file attachments, configurable roles, external integrations, and
